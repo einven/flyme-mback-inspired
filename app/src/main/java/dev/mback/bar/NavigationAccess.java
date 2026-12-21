@@ -26,7 +26,7 @@ final class NavigationAccess {
                         select(activity, options, true);
                         if (granted) return;
                         try {
-                            activity.startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            RecentTasks.open(activity, new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                                     Uri.parse("package:" + activity.getPackageName())));
                         } catch (ActivityNotFoundException | SecurityException ex) {
                             Toast.makeText(activity, R.string.manual_overlay, Toast.LENGTH_LONG).show();

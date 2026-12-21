@@ -7,4 +7,5 @@
     <color name="accent">#117451</color>
     <color name="lime">#C1FA88</color>
     <color name="hero">#142725</color>
+    <color name="tab_active">#E4F2E9</color>
 </resources>

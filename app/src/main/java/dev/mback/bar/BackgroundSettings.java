@@ -30,13 +30,15 @@ final class BackgroundSettings {
     }
 
     static void openBattery(Activity host) {
-        // On AOSP the standard optimization action opens the entire list. Try this
-        // app's own Settings page first, without requesting an exemption.
-        Intent details = new Intent("android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL", appUri(host))
-                .setPackage("com.android.settings");
-        if (launch(host, details)) return;
         if (launch(host, new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) {
             hint(host, R.string.battery_list_tip);
+            return;
+        }
+        // Some ROMs have no optimization list. Fall back to this app's battery page.
+        Intent details = new Intent("android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL", appUri(host))
+                .setPackage("com.android.settings");
+        if (launch(host, details)) {
+            hint(host, R.string.battery_detail_tip);
             return;
         }
         appInfo(host, R.string.battery_fallback, R.string.battery_manual);
@@ -69,7 +71,7 @@ final class BackgroundSettings {
     private static boolean launch(Activity host, Intent intent) {
         // Package visibility can hide otherwise valid settings pages from resolveActivity.
         try {
-            host.startActivity(intent);
+            RecentTasks.open(host, intent);
             return true;
         } catch (ActivityNotFoundException | SecurityException unavailable) {
             return false;

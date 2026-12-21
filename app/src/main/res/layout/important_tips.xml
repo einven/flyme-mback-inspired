@@ -1,0 +1,33 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/tips_highlight"
+            android:orientation="vertical"
+            android:padding="15dp">
+            <TextView style="@style/TipsHeading" android:text="@string/tips_whitelist_title" />
+            <TextView style="@style/TipsBody" android:text="@string/tips_whitelist_body" />
+            <TextView style="@style/TipsBody" android:layout_marginTop="9dp"
+                android:text="@string/tips_whitelist_steps" />
+        </LinearLayout>
+
+        <TextView style="@style/TipsHeading" android:layout_marginTop="17dp"
+            android:text="@string/tips_hide_title" />
+        <TextView style="@style/TipsBody" android:text="@string/tips_hide_body" />
+
+        <TextView style="@style/TipsHeading" android:layout_marginTop="15dp"
+            android:text="@string/tips_boot_title" />
+        <TextView style="@style/TipsBody" android:text="@string/tips_boot_body" />
+    </LinearLayout>
+</ScrollView>

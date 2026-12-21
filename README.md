@@ -14,25 +14,38 @@
 
 Android 底部横条手势工具。默认轻触返回，按住 550 毫秒锁屏。Android 13 及以上可将轻触改成向输入框发送 Enter。无需刷机、Root、设备管理员或 ADB 授权。
 
+## 界面与操作演示
+
+首页可查看和切换手势状态。手势、自动隐藏和底部横条的选项集中在「功能」。「设置」包含启动与后台管理，及 GitHub 项目主页和下载入口。
+
+<p>
+  <img src="docs/mBack-1.5.1-home-zh.png" width="245" alt="mBack 中文首页">
+  <img src="docs/mBack-1.5.1-features-zh.png" width="245" alt="mBack 中文功能页">
+  <img src="docs/mBack-1.5.1-settings-zh.png" width="245" alt="mBack 中文设置页">
+</p>
+
+[GitHub 发布页](https://github.com/einven/flyme-mback-inspired/releases) · [重要提示截图](docs/mBack-1.5.1-tips-zh.png) · [中文操作演示](https://github.com/einven/flyme-mback-inspired/releases/download/v1.5.1/mBack-1.5.1-demo-zh.mp4)
+
 ## 安装与升级
 
-1. 在 Android 9 及以上设备上安装 [mBack-1.5.0.apk](https://github.com/einven/flyme-mback-inspired/releases/download/v1.5.0/mBack-1.5.0.apk)。此前安装本项目交付的 1.0.0 至 1.4.0 的用户可直接覆盖安装，保留原有设置。
+1. 在 Android 9 及以上设备上安装 [mBack-1.5.1.apk](https://github.com/einven/flyme-mback-inspired/releases/download/v1.5.1/mBack-1.5.1.apk)。使用同一签名安装的旧版与预览版可直接覆盖安装，保留原有设置。
 2. 打开 mBack。首次使用时点「前往开启」，阅读说明，在系统「无障碍」或「已下载的应用」中打开 mBack 并确认。如果升级后系统关闭了服务，请在这里重新开启。
 3. 建议先在系统设置的二级页面试轻触返回。确认知道手机解锁方式后再试长按锁屏。在多行文本框试用回车模式时要留意，部分应用会把回车当作发送或搜索。
 4. 「暂停手势」会移除触控区，系统无障碍设置可彻底关闭服务。部分设备对手动安装的应用限制无障碍权限。请先了解权限及来源，参阅 [Android 官方说明](https://support.google.com/android/answer/12623953?hl=zh-Hans)。
 
 ## 启动与后台
 
-在 mBack 主页面底部找到「启动与后台」。上方两个开关控制 mBack 自身的行为，下方两个入口打开手机系统设置。点入口不会自动更改手机配置。
+在 mBack 的「设置」标签找到「启动与后台」。两个开关控制 mBack 自身的行为，自启动管理和电池优化入口打开对应的系统设置。「重要提示」说明如何设置清理白名单和后台恢复。
 
 - **自启动管理** 优先打开厂商的自启动管理或 mBack 权限页。若出现应用列表，请选择 mBack。已加入魅族、小米、华为、荣耀、OPPO、一加、realme、vivo、iQOO 和华硕等机型的候选路径，参考 [AutoStarter](https://github.com/judemanutd/AutoStarter/blob/master/autostarter/src/main/java/com/judemanutd/autostarter/AutoStartPermissionHelper.kt) 与 [Flyme 权限页示例](https://github.com/YougaKing/TamingTask/blob/master/app/src/main/java/youga/tamingtask/taming/IntentWrapper.java)。实际入口取决于系统版本。页面不存在或不允许外部打开时，转到 mBack 应用信息页。也可以在系统设置中搜索「自启动」或「应用启动管理」，部分系统没有独立开关。
-- **电池优化** 优先打开 mBack 的电池用量页。若显示「允许后台使用」，点这一行的文字可查看系统提供的选项。若手机只提供[电池优化列表](https://developer.android.com/reference/android/provider/Settings#ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)，请从中选择 mBack。两种页面均不可用时打开应用信息页。返回 mBack 后，右侧按 [Android 电池优化豁免状态](https://developer.android.com/reference/android/os/PowerManager#isIgnoringBatteryOptimizations(java.lang.String)) 刷新，厂商自带的后台管理策略可能另有限制。
+- **电池优化** 优先打开[系统电池优化列表](https://developer.android.com/reference/android/provider/Settings#ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)，选择 mBack 即可调整优化状态。系统没有对应列表时会打开本应用电池用量页或应用信息页。返回后刷新状态。
 
-- **从最近任务隐藏** 默认关闭。开启后，mBack 会隐藏自己的[最近任务卡片](https://developer.android.com/reference/android/app/ActivityManager.AppTask#setExcludeFromRecents(boolean))，减少误清理。桌面图标仍可打开设置，关闭开关即可恢复卡片。某些桌面从前台直接切到最近任务时可能会暂时显示当前应用。隐藏卡片无法阻止系统回收进程或强行停止应用。
+- **从最近任务隐藏** 默认关闭。开启后，系统列表会排除 mBack 的任务卡片。按 Home 或主动切走时，应用会尽量提前结束设置任务，桌面图标仍可重新打开。手势开启且已授权时，以前台服务运行，并显示状态通知。暂停手势、撤销无障碍或关闭隐藏后结束前台模式。系统仍可能强行停止应用。
+- **重要提示** 强烈建议在最近任务里锁定 mBack，将它加入一键清理白名单。若已隐藏任务卡片，可先关闭「从最近任务隐藏」，再打开最近任务找到 mBack 并锁定。
 - **开机启动** 默认开启。重启并首次解锁后，系统重新连接已授权的[无障碍服务](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#lifecycle)时，mBack 会按上次设置恢复手势，无需打开设置页。若之前手动暂停，重启后仍保持暂停。
 - **关闭开机启动** 本次使用不受影响。下次重启后不加载手势触控区，打开 mBack 并点「启动手势」即可在本次开机期间使用。系统仍可连接已授权的无障碍服务。若要完全停用，请在系统无障碍设置中关闭 mBack。
 
-这些功能没有新增权限或常驻轮询。mBack 在进程初始化时读取系统开机次数，用它区分重启和同一次开机中的服务重连。若设备限制读取开机次数，关闭开机启动后的手动启用只持续到当前进程结束。若厂商限制后台启动，请检查系统对 mBack 的自启动管理和无障碍开关。应用无法自行开启被撤销的权限。
+前台服务及通知支持隐藏模式，无需为此轮询后台进程。mBack 在进程初始化时读取系统开机次数，用它区分重启和同一次开机中的服务重连。若设备限制读取开机次数，关闭开机启动后的手动启用只持续到当前进程结束。若厂商限制后台启动，请检查系统对 mBack 的自启动管理和无障碍开关。应用无法自行开启被撤销的权限。
 
 ## 手势与兼容性
 
@@ -63,4 +76,4 @@ Android 底部横条手势工具。默认轻触返回，按住 550 毫秒锁屏�
 
 APK 位于 `app/build/outputs/apk/preview/app-preview.apk`。preview 版关闭调试，使用构建机的本地测试签名。自行构建使用不同密钥时无法覆盖安装。正式发布请配置并保管自己的发布签名。
 
-1.5.0 在 Android 15 模拟器（Pixel 7）完成了从 1.4.0 覆盖升级、打开 mBack 应用信息页和电池用量页、切换电池优化后返回刷新状态的测试。模拟器没有独立自启动管理页，已验证跳转到应用信息页的备用路径。30 项单元测试通过，Android Lint 无错误，有一条 Gradle 版本更新提示。未在各厂商实体设备上验证自启动管理入口。
+1.5.1 在 Android 15 模拟器上验证了从 1.5.3 预览版覆盖安装、三页导航、重要提示及电池优化入口。此前同一服务实现已验证按 Home 移除设置任务和「全部清除」后，前台手势服务仍运行。ColorOS 的最近任务锁定需要在手机上手动设置。

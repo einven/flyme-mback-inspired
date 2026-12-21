@@ -1,9 +1,12 @@
 package dev.mback.bar;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -23,6 +26,11 @@ import java.util.function.IntFunction;
 
 public final class MainActivity extends Activity {
     private static final int MAX_HEIGHT = 80;
+    private static final String TAB_STATE = "selected_tab";
+    private static final String PROJECT_URL = "https://github.com/einven/flyme-mback-inspired";
+    private static final int[] TAB_BUTTONS = {R.id.nav_home, R.id.nav_features, R.id.nav_settings};
+    private static final int[] TAB_PAGES = {R.id.home_page, R.id.features_page, R.id.settings_page};
+    private int selectedTab;
     private Options options;
     private SizeEditor editor;
     private boolean resumed;
@@ -37,6 +45,8 @@ public final class MainActivity extends Activity {
         findViewById(R.id.visibility_group).setClipToOutline(true);
         findViewById(R.id.bar_group).setClipToOutline(true);
         findViewById(R.id.start_group).setClipToOutline(true);
+        findViewById(R.id.about_group).setClipToOutline(true);
+        bindTabs(savedInstanceState);
         if (Build.VERSION.SDK_INT >= 35) {
             findViewById(R.id.page).setOnApplyWindowInsetsListener((v, insets) -> {
                 var bars = insets.getInsets(WindowInsets.Type.systemBars()
@@ -73,7 +83,7 @@ public final class MainActivity extends Activity {
         });
         NavigationAccess.bind(this, options);
         findViewById(R.id.blacklist).setOnClickListener(v ->
-                startActivity(new Intent(this, BlacklistActivity.class)));
+                RecentTasks.open(this, new Intent(this, BlacklistActivity.class)));
 
         if (Build.VERSION.SDK_INT >= 30) {
             findViewById(R.id.position).setOnClickListener(v -> choosePosition());
@@ -90,6 +100,13 @@ public final class MainActivity extends Activity {
             if (enabled == options.hideRecents()) return;
             if (RecentTasks.apply(this, enabled)) {
                 options.prefs.edit().putBoolean(Options.HIDE_RECENTS, enabled).apply();
+                if (enabled && Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                                != PackageManager.PERMISSION_GRANTED) {
+                    RecentTasks.markNavigation();
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+                }
+                render();
             } else {
                 button.setChecked(options.hideRecents());
                 Toast.makeText(this, R.string.recents_failed, Toast.LENGTH_LONG).show();
@@ -103,6 +120,48 @@ public final class MainActivity extends Activity {
         });
         findViewById(R.id.system_startup).setOnClickListener(v -> BackgroundSettings.openStartup(this));
         findViewById(R.id.battery_optimization).setOnClickListener(v -> BackgroundSettings.openBattery(this));
+        findViewById(R.id.important_tips).setOnClickListener(v -> showImportantTips());
+        label(R.id.version).setText(getString(R.string.about_version,
+                BuildConfig.VERSION_NAME));
+        findViewById(R.id.github_project).setOnClickListener(v -> openGitHub(PROJECT_URL));
+        findViewById(R.id.github_releases).setOnClickListener(v -> openGitHub(PROJECT_URL + "/releases"));
+    }
+
+    private void bindTabs(Bundle savedInstanceState) {
+        for (int i = 0; i < TAB_BUTTONS.length; i++) {
+            int tab = i;
+            findViewById(TAB_BUTTONS[i]).setOnClickListener(v -> selectTab(tab));
+        }
+        selectTab(savedInstanceState == null ? 0 : savedInstanceState.getInt(TAB_STATE));
+    }
+
+    private void selectTab(int tab) {
+        selectedTab = tab;
+        for (int i = 0; i < TAB_PAGES.length; i++) {
+            findViewById(TAB_BUTTONS[i]).setSelected(i == tab);
+            findViewById(TAB_PAGES[i]).setVisibility(i == tab ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle outState) {
+        outState.putInt(TAB_STATE, selectedTab);
+        super.onSaveInstanceState(outState);
+    }
+
+    private void showImportantTips() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.important_tips)
+                .setView(R.layout.important_tips)
+                .setPositiveButton(R.string.tips_done, null)
+                .show();
+    }
+
+    private void openGitHub(String url) {
+        try {
+            RecentTasks.open(this, new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show();
+        }
     }
 
     @Override protected void onStart() {
@@ -115,9 +174,15 @@ public final class MainActivity extends Activity {
         resumed = true;
         RecentTasks.apply(this, options.hideRecents());
         BarService.settingsActive(true);
+        BarService.ensureForeground(this, options);
         label(R.id.battery_value).setText(BackgroundSettings.batteryStatus(this));
         render();
         if (editor != null && editor.dialog.isShowing()) editor.refreshBounds(editor.slider.getProgress());
+    }
+
+    @Override protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        RecentTasks.removeOnLeave(this, options);
     }
 
     @Override protected void onPause() {
@@ -213,7 +278,6 @@ public final class MainActivity extends Activity {
         else if (options.raiseDp() >= 0) hint = R.string.raised_hint;
         else if (BarService.state == BarService.State.RAISED) hint = R.string.auto_hint;
         label(R.id.hint).setText(hint);
-        label(R.id.start_hint).setText(options.autoStart() ? R.string.start_on_hint : R.string.start_off_hint);
     }
 
     private void primaryAction() {
@@ -236,7 +300,7 @@ public final class MainActivity extends Activity {
 
     private void settings() {
         try {
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            RecentTasks.open(this, new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
         } catch (ActivityNotFoundException ex) {
             Toast.makeText(this, R.string.no_settings, Toast.LENGTH_LONG).show();
         }

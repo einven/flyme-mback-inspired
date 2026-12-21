@@ -6,4 +6,5 @@
     <color name="rule">#2B3835</color>
     <color name="accent">#B6F584</color>
     <color name="hero">#183430</color>
+    <color name="tab_active">#304339</color>
 </resources>

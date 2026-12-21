@@ -1,233 +1,37 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/page"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:scrollbars="none">
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <include layout="@layout/tab_home" />
+        <include layout="@layout/tab_features" />
+        <include layout="@layout/tab_settings" />
+    </FrameLayout>
 
     <LinearLayout
+        android:id="@+id/bottom_tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="84dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16dp">
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:paddingStart="3dp"
-                android:paddingEnd="3dp"
-                android:fontFamily="sans-serif"
-                android:letterSpacing="-0.055"
-                android:text="@string/app_name"
-                android:textColor="@color/ink"
-                android:textSize="35sp"
-                android:textStyle="bold" />
-            <ImageButton
-                android:id="@+id/help"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="-8dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/help"
-                android:src="@drawable/ic_help" />
-        </LinearLayout>
-
-        <FrameLayout
-            android:id="@+id/hero"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/hero">
-
-            <dev.mback.bar.PhoneArt
-                android:layout_width="146dp"
-                android:layout_height="174dp"
-                android:layout_gravity="end"
-                android:importantForAccessibility="no" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="22dp"
-                android:paddingEnd="106dp"
-                android:paddingVertical="24dp">
-                <TextView
-                    android:id="@+id/state"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#FFFFFF"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/summary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:textColor="#CFDFD9"
-                    android:textSize="14sp" />
-                <Button
-                    android:id="@+id/action"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
-                    android:background="@drawable/action"
-                    android:drawablePadding="10dp"
-                    android:gravity="center"
-                    android:letterSpacing="0"
-                    android:minWidth="122dp"
-                    android:minHeight="48dp"
-                    android:paddingHorizontal="20dp"
-                    android:stateListAnimator="@null"
-                    android:textColor="#142725"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </FrameLayout>
-
-        <TextView style="@style/SectionHeading" android:text="@string/gestures" />
-        <LinearLayout style="@style/Group" android:id="@+id/gesture_group">
-            <LinearLayout android:id="@+id/tap" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_tap" android:text="@string/tap" />
-                <TextView android:id="@+id/tap_value" style="@style/ItemValue" />
-            </LinearLayout>
-            <View style="@style/Rule" />
-            <LinearLayout android:id="@+id/hold" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_lock" android:text="@string/hold" />
-                <TextView android:id="@+id/hold_value" style="@style/ItemValue" />
-            </LinearLayout>
-            <View style="@style/Rule" />
-            <Switch
-                android:id="@+id/vibrate"
-                style="@style/Item"
-                android:drawableStart="@drawable/ic_vibrate"
-                android:drawablePadding="14dp"
-                android:text="@string/vibrate"
-                android:textColor="@color/ink"
-                android:textSize="16sp" />
-        </LinearLayout>
-
-        <TextView style="@style/SectionHeading" android:text="@string/auto_hide" />
-        <LinearLayout style="@style/Group" android:id="@+id/visibility_group">
-            <Switch
-                android:id="@+id/follow_nav"
-                style="@style/Item"
-                android:drawableStart="@drawable/ic_follow_nav"
-                android:drawablePadding="14dp"
-                android:text="@string/follow_nav"
-                android:textColor="@color/ink"
-                android:textSize="16sp" />
-            <View style="@style/Rule" />
-            <LinearLayout android:id="@+id/nav_access" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_listener" android:text="@string/nav_access" />
-                <TextView android:id="@+id/nav_access_value" style="@style/ItemValue" />
-            </LinearLayout>
-            <View android:id="@+id/nav_access_rule" style="@style/Rule" />
-            <LinearLayout android:id="@+id/blacklist" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_blacklist" android:text="@string/blacklist" />
-                <TextView android:id="@+id/blacklist_value" style="@style/ItemValue" />
-            </LinearLayout>
-        </LinearLayout>
-        <TextView
-            android:id="@+id/visibility_hint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="6dp"
-            android:layout_marginTop="14dp"
-            android:lineSpacingExtra="3sp"
-            android:textColor="@color/muted"
-            android:textSize="13sp" />
-
-        <TextView style="@style/SectionHeading" android:text="@string/bar" />
-        <LinearLayout style="@style/Group" android:id="@+id/bar_group">
-            <LinearLayout android:id="@+id/position" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_position" android:text="@string/position" />
-                <TextView android:id="@+id/position_value" style="@style/ItemValue" />
-            </LinearLayout>
-            <View android:id="@+id/offset_rule" style="@style/Rule" android:visibility="gone" />
-            <LinearLayout android:id="@+id/offset" style="@style/Item" android:visibility="gone">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_follow_nav" android:text="@string/offset" />
-                <TextView android:id="@+id/offset_value" style="@style/ItemValue" />
-            </LinearLayout>
-            <View style="@style/Rule" />
-            <LinearLayout android:id="@+id/width" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_width" android:text="@string/width" />
-                <TextView android:id="@+id/width_value" style="@style/ItemValue" />
-            </LinearLayout>
-            <View style="@style/Rule" />
-            <LinearLayout android:id="@+id/height" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_height" android:text="@string/height" />
-                <TextView android:id="@+id/height_value" style="@style/ItemValue" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/hint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="6dp"
-            android:layout_marginTop="14dp"
-            android:lineSpacingExtra="3sp"
-            android:textColor="@color/muted"
-            android:textSize="13sp" />
-
-        <TextView style="@style/SectionHeading" android:text="@string/start_group" />
-        <LinearLayout style="@style/Group" android:id="@+id/start_group">
-            <Switch
-                android:id="@+id/hide_recents"
-                style="@style/Item"
-                android:drawableStart="@drawable/ic_hide_recents"
-                android:drawablePadding="14dp"
-                android:saveEnabled="false"
-                android:text="@string/hide_recents"
-                android:textColor="@color/ink"
-                android:textSize="16sp" />
-            <View style="@style/Rule" />
-            <Switch
-                android:id="@+id/auto_start"
-                style="@style/Item"
-                android:drawableStart="@drawable/ic_boot"
-                android:drawablePadding="14dp"
-                android:saveEnabled="false"
-                android:text="@string/auto_start"
-                android:textColor="@color/ink"
-                android:textSize="16sp" />
-            <View style="@style/Rule" />
-            <LinearLayout android:id="@+id/system_startup" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_system_startup" android:text="@string/system_startup" />
-                <TextView style="@style/ItemValue" android:text="@string/system_settings" />
-            </LinearLayout>
-            <View style="@style/Rule" />
-            <LinearLayout android:id="@+id/battery_optimization" style="@style/Item">
-                <TextView style="@style/ItemLabel"
-                    android:drawableStart="@drawable/ic_battery" android:text="@string/battery_optimization" />
-                <TextView android:id="@+id/battery_value" style="@style/ItemValue" />
-            </LinearLayout>
-        </LinearLayout>
-        <TextView
-            android:id="@+id/start_hint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="6dp"
-            android:layout_marginTop="14dp"
-            android:lineSpacingExtra="3sp"
-            android:textColor="@color/muted"
-            android:textSize="13sp" />
+        android:layout_marginHorizontal="33dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bottom_tabs"
+        android:elevation="3dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="7dp"
+        android:paddingVertical="5dp">
+        <TextView android:id="@+id/nav_home" style="@style/TabButton"
+            android:drawableTop="@drawable/ic_tab_home" android:text="@string/tab_home"
+            android:nextFocusForward="@id/nav_features" />
+        <TextView android:id="@+id/nav_features" style="@style/TabButton"
+            android:drawableTop="@drawable/ic_tab_features" android:text="@string/tab_features"
+            android:nextFocusForward="@id/nav_settings" />
+        <TextView android:id="@+id/nav_settings" style="@style/TabButton"
+            android:drawableTop="@drawable/ic_tab_settings" android:text="@string/tab_settings" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

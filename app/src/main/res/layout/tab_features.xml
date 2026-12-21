@@ -1,0 +1,112 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/features_page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
+        <TextView style="@style/PageTitle" android:text="@string/tab_features" />
+
+        <TextView style="@style/SectionHeading" android:text="@string/gestures" />
+        <LinearLayout style="@style/Group" android:id="@+id/gesture_group">
+            <LinearLayout android:id="@+id/tap" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_tap" android:text="@string/tap" />
+                <TextView android:id="@+id/tap_value" style="@style/ItemValue" />
+            </LinearLayout>
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/hold" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_lock" android:text="@string/hold" />
+                <TextView android:id="@+id/hold_value" style="@style/ItemValue" />
+            </LinearLayout>
+            <View style="@style/Rule" />
+            <Switch
+                android:id="@+id/vibrate"
+                style="@style/Item"
+                android:drawableStart="@drawable/ic_vibrate"
+                android:drawablePadding="14dp"
+                android:text="@string/vibrate"
+                android:textColor="@color/ink"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionHeading" android:text="@string/auto_hide" />
+        <LinearLayout style="@style/Group" android:id="@+id/visibility_group">
+            <Switch
+                android:id="@+id/follow_nav"
+                style="@style/Item"
+                android:drawableStart="@drawable/ic_follow_nav"
+                android:drawablePadding="14dp"
+                android:text="@string/follow_nav"
+                android:textColor="@color/ink"
+                android:textSize="16sp" />
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/nav_access" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_listener" android:text="@string/nav_access" />
+                <TextView android:id="@+id/nav_access_value" style="@style/ItemValue" />
+            </LinearLayout>
+            <View android:id="@+id/nav_access_rule" style="@style/Rule" />
+            <LinearLayout android:id="@+id/blacklist" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_blacklist" android:text="@string/blacklist" />
+                <TextView android:id="@+id/blacklist_value" style="@style/ItemValue" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView
+            android:id="@+id/visibility_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="14dp"
+            android:lineSpacingExtra="3sp"
+            android:textColor="@color/muted"
+            android:textSize="13sp" />
+
+        <TextView style="@style/SectionHeading" android:text="@string/bar" />
+        <LinearLayout style="@style/Group" android:id="@+id/bar_group">
+            <LinearLayout android:id="@+id/position" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_position" android:text="@string/position" />
+                <TextView android:id="@+id/position_value" style="@style/ItemValue" />
+            </LinearLayout>
+            <View android:id="@+id/offset_rule" style="@style/Rule" android:visibility="gone" />
+            <LinearLayout android:id="@+id/offset" style="@style/Item" android:visibility="gone">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_follow_nav" android:text="@string/offset" />
+                <TextView android:id="@+id/offset_value" style="@style/ItemValue" />
+            </LinearLayout>
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/width" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_width" android:text="@string/width" />
+                <TextView android:id="@+id/width_value" style="@style/ItemValue" />
+            </LinearLayout>
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/height" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_height" android:text="@string/height" />
+                <TextView android:id="@+id/height_value" style="@style/ItemValue" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="14dp"
+            android:lineSpacingExtra="3sp"
+            android:textColor="@color/muted"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

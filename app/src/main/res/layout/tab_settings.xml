@@ -1,0 +1,80 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
+        <TextView style="@style/PageTitle" android:text="@string/tab_settings" />
+
+        <TextView style="@style/SectionHeading" android:text="@string/start_group" />
+        <LinearLayout style="@style/Group" android:id="@+id/start_group">
+            <Switch
+                android:id="@+id/hide_recents"
+                style="@style/Item"
+                android:drawableStart="@drawable/ic_hide_recents"
+                android:drawablePadding="14dp"
+                android:saveEnabled="false"
+                android:text="@string/hide_recents"
+                android:textColor="@color/ink"
+                android:textSize="16sp" />
+            <View style="@style/Rule" />
+            <Switch
+                android:id="@+id/auto_start"
+                style="@style/Item"
+                android:drawableStart="@drawable/ic_boot"
+                android:drawablePadding="14dp"
+                android:saveEnabled="false"
+                android:text="@string/auto_start"
+                android:textColor="@color/ink"
+                android:textSize="16sp" />
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/system_startup" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_system_startup" android:text="@string/system_startup" />
+                <TextView style="@style/ItemValue" android:text="@string/system_settings" />
+            </LinearLayout>
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/battery_optimization" style="@style/Item">
+                <TextView style="@style/ItemLabel"
+                    android:drawableStart="@drawable/ic_battery" android:text="@string/battery_optimization" />
+                <TextView android:id="@+id/battery_value" style="@style/ItemValue" />
+            </LinearLayout>
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/important_tips" style="@style/Item">
+                <LinearLayout style="@style/AboutText">
+                    <TextView style="@style/AboutTitle" android:text="@string/important_tips" />
+                    <TextView style="@style/AboutSubtitle" android:text="@string/important_tips_summary" />
+                </LinearLayout>
+                <ImageView style="@style/AboutChevron" android:contentDescription="@null" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/SectionHeading" android:text="@string/about" />
+        <LinearLayout android:id="@+id/about_group" style="@style/Group">
+            <LinearLayout android:id="@+id/github_project" style="@style/Item" android:minHeight="76dp">
+                <LinearLayout style="@style/AboutText">
+                    <TextView style="@style/AboutTitle" android:text="@string/about_app" />
+                    <TextView android:id="@+id/version" style="@style/AboutSubtitle" />
+                </LinearLayout>
+                <ImageView style="@style/AboutChevron" android:contentDescription="@null" />
+            </LinearLayout>
+            <View style="@style/Rule" />
+            <LinearLayout android:id="@+id/github_releases" style="@style/Item" android:minHeight="76dp">
+                <LinearLayout style="@style/AboutText">
+                    <TextView style="@style/AboutTitle" android:text="@string/download_section" />
+                    <TextView style="@style/AboutSubtitle" android:text="@string/github_description" />
+                </LinearLayout>
+                <ImageView style="@style/AboutChevron" android:contentDescription="@null" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

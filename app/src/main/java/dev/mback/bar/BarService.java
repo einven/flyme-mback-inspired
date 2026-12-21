@@ -5,12 +5,18 @@ import android.accessibilityservice.AccessibilityServiceInfo;
 import android.accessibilityservice.InputMethod;
 import android.app.KeyguardManager;
 import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
 import android.content.res.Configuration;
 import android.graphics.PixelFormat;
 import android.hardware.display.DisplayManager;
@@ -19,6 +25,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
+import android.provider.Settings;
+import android.util.Log;
 import android.view.Display;
 import android.view.Gravity;
 import android.view.InputDevice;
@@ -35,6 +43,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class BarService extends AccessibilityService {
+    private static final String FOREGROUND_CHANNEL = "gesture_background";
+    private static final int FOREGROUND_NOTIFICATION = 602;
+    private static boolean foregroundRunning;
     enum State { OFF, PAUSED, ATTACHED, RAISED, HIDDEN, ERROR }
     static State state = State.OFF;
     static final Set<Runnable> observers = new HashSet<>();
@@ -91,6 +102,10 @@ public final class BarService extends AccessibilityService {
     }
 
     private final SharedPreferences.OnSharedPreferenceChangeListener changed = (prefs, key) -> {
+        if (Options.HIDE_RECENTS.equals(key) || Options.PAUSE.equals(key)
+                || Options.AUTO_START.equals(key) || Options.ACTIVE_BOOT.equals(key)) {
+            syncForeground();
+        }
         if (Options.HIDE_RECENTS.equals(key)) return;
         if (handle != null) {
             handle.cancel();
@@ -163,7 +178,82 @@ public final class BarService extends AccessibilityService {
             previewChanged = reconcile;
         }
         updateSubscriptions();
+        syncForeground();
         reattach();
+    }
+
+    private static boolean wantsForeground(Context context, Options options) {
+        if (!options.hideRecents() || options.paused()) return false;
+        if (Settings.Secure.getInt(context.getContentResolver(),
+                Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 0) return false;
+        String enabled = Settings.Secure.getString(context.getContentResolver(),
+                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        if (enabled == null) return false;
+        ComponentName ownService = new ComponentName(context, BarService.class);
+        for (String name : enabled.split(":")) {
+            if (ownService.equals(ComponentName.unflattenFromString(name))) return true;
+        }
+        return false;
+    }
+
+    static void ensureForeground(Context context, Options options) {
+        if (foregroundRunning || !wantsForeground(context, options)) return;
+        try {
+            // The visible settings page is the reliable start path. A system rebind
+            // may also allow it, depending on the device's background-start policy.
+            context.startService(new Intent(context, BarService.class));
+        } catch (IllegalStateException | SecurityException denied) {
+            Log.w("mBack", "Foreground gesture start was denied", denied);
+        }
+    }
+
+    private void syncForeground() {
+        if (wantsForeground(this, options)) {
+            ensureForeground(this, options);
+        } else if (foregroundRunning) {
+            endForeground();
+        }
+    }
+
+    @Override public int onStartCommand(Intent intent, int flags, int startId) {
+        if (!wantsForeground(this, new Options(this))) {
+            endForeground();
+            return START_NOT_STICKY;
+        }
+        NotificationManager notifications = getSystemService(NotificationManager.class);
+        notifications.createNotificationChannel(new NotificationChannel(FOREGROUND_CHANNEL,
+                getString(R.string.foreground_channel), NotificationManager.IMPORTANCE_LOW));
+        PendingIntent open = PendingIntent.getActivity(this, 0,
+                new Intent(this, MainActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                PendingIntent.FLAG_IMMUTABLE);
+        Notification notification = new Notification.Builder(this, FOREGROUND_CHANNEL)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(getString(R.string.foreground_title))
+                .setContentText(getString(R.string.foreground_body))
+                .setContentIntent(open)
+                .setOngoing(true)
+                .build();
+        try {
+            if (Build.VERSION.SDK_INT >= 34) {
+                startForeground(FOREGROUND_NOTIFICATION, notification,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+            } else {
+                startForeground(FOREGROUND_NOTIFICATION, notification);
+            }
+            foregroundRunning = true;
+            return START_STICKY;
+        } catch (IllegalStateException | SecurityException denied) {
+            Log.w("mBack", "Unable to promote the gesture service", denied);
+            endForeground();
+            return START_NOT_STICKY;
+        }
+    }
+
+    private void endForeground() {
+        if (foregroundRunning) stopForeground(STOP_FOREGROUND_REMOVE);
+        foregroundRunning = false;
+        stopSelf();
     }
 
     @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
@@ -477,11 +567,14 @@ public final class BarService extends AccessibilityService {
     }
 
     @Override public boolean onUnbind(Intent intent) {
+        endForeground();
         disconnect();
         return super.onUnbind(intent);
     }
 
     @Override public void onDestroy() {
+        if (foregroundRunning) stopForeground(STOP_FOREGROUND_REMOVE);
+        foregroundRunning = false;
         disconnect();
         super.onDestroy();
     }

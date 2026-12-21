@@ -92,6 +92,11 @@ public final class BlacklistActivity extends Activity {
         BarService.settingsActive(true);
     }
 
+    @Override protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        RecentTasks.removeOnLeave(this, options);
+    }
+
     @Override protected void onPause() {
         BarService.settingsActive(false);
         super.onPause();
