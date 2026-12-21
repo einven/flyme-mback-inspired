@@ -1,0 +1,90 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusableInTouchMode="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">
+        <RadioGroup
+            android:id="@+id/height_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+            <RadioButton
+                android:id="@+id/system_height"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/system_height" />
+            <RadioButton
+                android:id="@+id/free_height"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/free_height" />
+        </RadioGroup>
+        <dev.mback.bar.SizePreviewView
+            android:id="@+id/size_preview"
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:importantForAccessibility="no" />
+        <TextView
+            android:id="@+id/size_dimensions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:textColor="@color/accent"
+            android:textStyle="bold"
+            android:textSize="15sp" />
+        <TextView
+            android:id="@+id/size_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="3sp"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+        <LinearLayout
+            android:id="@+id/size_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+            <SeekBar
+                android:id="@+id/size_seek"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1" />
+            <EditText
+                android:id="@+id/size_input"
+                android:importantForAutofill="no"
+                android:hint="@string/dp_unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="64dp"
+                android:minHeight="48dp"
+                android:inputType="number"
+                android:imeOptions="actionDone"
+                android:selectAllOnFocus="true"
+                android:maxLength="5"
+                android:gravity="center"
+                android:textSize="18sp"
+                android:textColor="@color/ink" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dp_unit"
+                android:textSize="15sp"
+                android:textColor="@color/muted" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

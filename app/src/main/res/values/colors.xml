@@ -1,0 +1,10 @@
+<resources>
+    <color name="surface">#F3F5F4</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="ink">#182322</color>
+    <color name="muted">#586561</color>
+    <color name="rule">#EBEFED</color>
+    <color name="accent">#117451</color>
+    <color name="lime">#C1FA88</color>
+    <color name="hero">#142725</color>
+</resources>

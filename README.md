@@ -16,7 +16,7 @@ Android 底部横条手势工具。默认轻触返回，按住 550 毫秒锁屏�
 
 ## 安装与升级
 
-1. 在 Android 9 及以上设备上安装 [mBack-1.5.0.apk](mBack-1.5.0.apk)。此前安装本项目交付的 1.0.0 至 1.4.0 的用户可直接覆盖安装，保留原有设置。
+1. 在 Android 9 及以上设备上安装 [mBack-1.5.0.apk](https://github.com/einven/flyme-mback-inspired/releases/download/v1.5.0/mBack-1.5.0.apk)。此前安装本项目交付的 1.0.0 至 1.4.0 的用户可直接覆盖安装，保留原有设置。
 2. 打开 mBack。首次使用时点「前往开启」，阅读说明，在系统「无障碍」或「已下载的应用」中打开 mBack 并确认。如果升级后系统关闭了服务，请在这里重新开启。
 3. 建议先在系统设置的二级页面试轻触返回。确认知道手机解锁方式后再试长按锁屏。在多行文本框试用回车模式时要留意，部分应用会把回车当作发送或搜索。
 4. 「暂停手势」会移除触控区，系统无障碍设置可彻底关闭服务。部分设备对手动安装的应用限制无障碍权限。请先了解权限及来源，参阅 [Android 官方说明](https://support.google.com/android/answer/12623953?hl=zh-Hans)。
@@ -55,7 +55,7 @@ Android 底部横条手势工具。默认轻触返回，按住 550 毫秒锁屏�
 
 ## 构建与验证
 
-下载并解压 [mBack-1.5.0 源码](mBack-1.5.0-source.zip)，用 Android Studio 打开源码目录，或使用 JDK 17 / 21、Android SDK Platform 36 和 Build Tools 35.0.0 运行以下命令。首次构建需要联网下载依赖或使用已有缓存。
+用 Android Studio 单独打开此目录，或使用 JDK 17 / 21、Android SDK Platform 36 和 Build Tools 35.0.0 运行以下命令。首次构建需要联网下载依赖或使用已有缓存。
 
 ```sh
 ./gradlew assemblePreview testPreviewUnitTest lintPreview
